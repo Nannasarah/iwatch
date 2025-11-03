@@ -1,32 +1,23 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import Navy from "../../../public/navy.png";
-import Mint from "../../../public/mint.png";
-import Ocean from "../../../public/ocean.png";
+// import Navy from "../../../public/navy.png";
+// import Ocean from "../../../public/ocean.png";
+// import Mint from "../../../public/mint.png";
 
-const Watches = () => {
-  // State til at gemme det valgte billede
-  const [selectedWatch, setSelectedWatch] = useState(Navy);
-
-  // Funktion der opdaterer state, når man klikker på et ur
-  const handleWatchClick = (watch) => {
-    setSelectedWatch(watch);
-  };
+const Watches = ({ selectedProductColor, handleProductColorClick }) => {
   return (
     <div className="galleri">
-      <Image className="navyur" src={selectedWatch} alt="valgt ur" width={450} height={450} />
+      <Image className="navyur" src={selectedProductColor} alt="Picture of the author" width={500} height={500} />
       <div className="watches">
-        <div className="boks nb" onClick={() => handleWatchClick(Navy)} style={{ cursor: "pointer" }}>
-          <Image className="watch" src={Navy} alt="Navy ur" width={100} height={100} />
+        <div className="boks nb" onClick={() => handleProductColorClick("/navy.png")} style={{ cursor: "pointer" }}>
+          <Image className="watch" src="/navy.png" alt="watch" width={100} height={100} />
         </div>
-
-        <div className="boks mb" onClick={() => handleWatchClick(Mint)} style={{ cursor: "pointer" }}>
-          <Image className="watch" src={Mint} alt="Mint ur" width={100} height={100} />
+        <div className="boks mb" onClick={() => handleProductColorClick("/mint.png")} style={{ cursor: "pointer" }}>
+          <Image className="watch" src="/mint.png" alt="watch" width={100} height={100} />
         </div>
-
-        <div className="boks ob" onClick={() => handleWatchClick(Ocean)} style={{ cursor: "pointer" }}>
-          <Image className="watch" src={Ocean} alt="Ocean ur" width={100} height={100} />
+        <div className="boks ob" onClick={() => handleProductColorClick("/ocean.png")} style={{ cursor: "pointer" }}>
+          <Image className="watch" src="/ocean.png" alt="watch" width={100} height={100} />
         </div>
       </div>
     </div>

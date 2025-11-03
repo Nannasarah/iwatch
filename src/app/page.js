@@ -1,5 +1,6 @@
+"use client";
+import { useState } from "react";
 import Image from "next/image";
-import Navy from "../../public/navy.png";
 
 import Header from "./components/Header";
 import SiteNumber from "./components/SiteNumber";
@@ -9,14 +10,28 @@ import Watches from "./components/Watches";
 import BuyNow from "./components/BuyNow";
 
 export default function Home() {
+  //State der gemmer valgte billede
+  const [selectedProductColor, setSelectedProductColor] = useState("/navy.png");
+
+  // Funktion der opdatere state(billede) når mna trykker på et thumbnail ur
+  const handleProductColorClick = (selectedProductColor) => {
+    setSelectedProductColor(selectedProductColor);
+  };
+
   return (
     <div className="grid-container">
       <Header />
       <Text />
       <BuyNow />
-      <Watches />
+      <Watches
+        selectedProductColor={selectedProductColor}
+        handleProductColorClick={handleProductColorClick}
+      />
       <SiteNumber />
-      <Colors />
+      <Colors
+        selectedProductColor={selectedProductColor}
+        handleProductColorClick={handleProductColorClick}
+      />
     </div>
   );
 }

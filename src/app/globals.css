@@ -158,9 +158,13 @@ p {
   justify-content: center;
   align-items: center;
 }
-.color {
+ .color {
   width: 20px;
   height: 20px;
   border-radius: 50%;
   border: white solid 2px;
+} 
+.color.active {
+  border: 3px solid white;
+  transform: scale(1.1);
 }
