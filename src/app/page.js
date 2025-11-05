@@ -19,7 +19,7 @@ export default function Home() {
   };
 
   return (
-    <div className="grid-container">
+    <div className="grid-cols-auto mx-32 grid auto-rows-auto">
       <Header />
       <Text />
       <BuyNow />
